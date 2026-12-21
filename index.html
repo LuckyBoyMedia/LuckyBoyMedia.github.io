@@ -16,7 +16,7 @@
 
         body {
             font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            color: #f6f6fc;
+            color: #2f354a;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -24,41 +24,38 @@
             padding: 28px 16px;
             overflow-x: hidden;
             position: relative;
-            background:
-                linear-gradient(135deg, #130b1c 0%, #0b0d18 48%, #1d0c16 100%);
+            background: linear-gradient(135deg, #fff5f7 0%, #fff0e6 48%, #f1ecff 100%);
         }
 
-        /* Trame de fond visible avec fondu linéaire */
+        /* Grille claire et visible */
         body::before {
             content: "";
             position: fixed;
             inset: 0;
             background-image:
-                linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
-            background-size: 44px 44px;
-            -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.55) 60%, rgba(0,0,0,0.2) 100%);
-            mask-image: linear-gradient(180deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.55) 60%, rgba(0,0,0,0.2) 100%);
+                linear-gradient(to right, rgba(110, 72, 170, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 77, 109, 0.08) 1px, transparent 1px);
+            background-size: 42px 42px;
             z-index: 0;
             pointer-events: none;
         }
 
-        /* Bandes et halos linéaires animés bien visibles */
+        /* Bandes linéaires lumineuses en arrière-plan */
         .bg-layer {
             position: fixed;
             inset: -20%;
             z-index: 0;
             pointer-events: none;
             background:
-                linear-gradient(120deg, rgba(255, 59, 92, 0.34), rgba(255, 138, 76, 0.14) 45%, transparent 72%),
-                linear-gradient(305deg, rgba(124, 77, 255, 0.36), rgba(255, 64, 129, 0.12) 50%, transparent 78%);
+                linear-gradient(125deg, rgba(255, 77, 109, 0.28), rgba(255, 166, 102, 0.24) 48%, transparent 76%),
+                linear-gradient(305deg, rgba(124, 92, 255, 0.26), rgba(255, 130, 175, 0.2) 52%, transparent 80%);
             animation: sweepBg 12s ease-in-out infinite alternate;
         }
 
         .bg-glow {
             position: fixed;
             border-radius: 50%;
-            filter: blur(92px);
+            filter: blur(85px);
             z-index: 0;
             pointer-events: none;
             animation: floatGlow 9s ease-in-out infinite alternate;
@@ -66,15 +63,15 @@
         .glow-1 {
             width: 420px;
             height: 420px;
-            background: linear-gradient(135deg, #ff3b5c, #ff8f54);
-            opacity: 0.44;
+            background: linear-gradient(135deg, #ff6b8b, #ffb36b);
+            opacity: 0.45;
             top: -110px;
-            left: -110px;
+            left: -100px;
         }
         .glow-2 {
             width: 440px;
             height: 440px;
-            background: linear-gradient(135deg, #7c4dff, #ff4d8d);
+            background: linear-gradient(135deg, #9b7bff, #ff85b3);
             opacity: 0.42;
             bottom: -120px;
             right: -100px;
@@ -97,9 +94,9 @@
         }
 
         @keyframes pulseDot {
-            0% { box-shadow: 0 0 0 0 rgba(255, 92, 119, 0.8); }
-            70% { box-shadow: 0 0 0 9px rgba(255, 92, 119, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(255, 92, 119, 0); }
+            0% { box-shadow: 0 0 0 0 rgba(235, 54, 96, 0.55); }
+            70% { box-shadow: 0 0 0 9px rgba(235, 54, 96, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(235, 54, 96, 0); }
         }
 
         @keyframes shimmer {
@@ -107,29 +104,23 @@
             100% { transform: translateX(240%); }
         }
 
-        /* Cadre élégant avec bordure en dégradé linéaire */
         .card-frame {
             position: relative;
             z-index: 1;
             max-width: 440px;
             width: 100%;
-            padding: 1.5px;
-            border-radius: 25px;
-            background: linear-gradient(
-                145deg,
-                rgba(255, 115, 140, 0.65),
-                rgba(255, 255, 255, 0.12) 45%,
-                rgba(155, 115, 255, 0.65)
-            );
-            box-shadow: 0 26px 68px rgba(0, 0, 0, 0.65);
+            padding: 2px;
+            border-radius: 26px;
+            background: linear-gradient(135deg, #ff4d6d 0%, #ff9966 50%, #7c5cff 100%);
+            box-shadow: 0 24px 60px rgba(105, 65, 145, 0.22);
             animation: fadeUp 0.65s ease-out both;
         }
 
         .card {
-            background: linear-gradient(165deg, rgba(28, 24, 42, 0.86) 0%, rgba(15, 16, 28, 0.92) 100%);
+            background: linear-gradient(165deg, rgba(255, 255, 255, 0.94) 0%, rgba(252, 248, 255, 0.9) 100%);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
-            border-radius: 23.5px;
+            border-radius: 24px;
             padding: 38px 28px 28px;
             text-align: center;
         }
@@ -138,9 +129,9 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: linear-gradient(90deg, rgba(255, 59, 92, 0.24), rgba(255, 123, 84, 0.22));
-            color: #ff8aa0;
-            border: 1px solid rgba(255, 122, 145, 0.42);
+            background: linear-gradient(90deg, rgba(255, 77, 109, 0.14), rgba(255, 153, 102, 0.16));
+            color: #c82850;
+            border: 1px solid rgba(255, 77, 109, 0.35);
             font-size: 11px;
             font-weight: 700;
             letter-spacing: 0.95px;
@@ -153,7 +144,7 @@
         .live-dot {
             width: 8px;
             height: 8px;
-            background: linear-gradient(135deg, #ff3b5c, #ffb169);
+            background: linear-gradient(135deg, #ff3b5c, #ff9966);
             border-radius: 50%;
             animation: pulseDot 1.8s infinite;
         }
@@ -164,13 +155,13 @@
             font-weight: 800;
             letter-spacing: -0.6px;
             margin-bottom: 12px;
-            background: linear-gradient(110deg, #ffffff 10%, #ffd2dc 55%, #ffc08a 100%);
+            background: linear-gradient(115deg, #d92650 0%, #ff6b4a 52%, #6d4aff 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
         p.subtitle {
-            color: #b7b7d1;
+            color: #464d66;
             font-size: 14.5px;
             line-height: 1.6;
             margin-bottom: 26px;
@@ -185,12 +176,12 @@
             justify-content: center;
             width: 100%;
             padding: 18px 22px;
-            border-radius: 15px;
+            border-radius: 16px;
             text-decoration: none;
             background: linear-gradient(115deg, #ff2e55 0%, #ff6b4a 52%, #ff9d47 100%);
             color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.28);
-            box-shadow: 0 12px 30px rgba(255, 59, 92, 0.38);
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            box-shadow: 0 14px 30px rgba(255, 59, 92, 0.32);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
@@ -204,7 +195,7 @@
             background: linear-gradient(
                 105deg,
                 transparent 0%,
-                rgba(255, 255, 255, 0.32) 50%,
+                rgba(255, 255, 255, 0.36) 50%,
                 transparent 100%
             );
             animation: shimmer 3.6s ease-in-out infinite;
@@ -213,7 +204,7 @@
 
         .btn-primary:hover {
             transform: translateY(-3px);
-            box-shadow: 0 16px 38px rgba(255, 69, 94, 0.52);
+            box-shadow: 0 18px 36px rgba(255, 69, 94, 0.42);
         }
 
         .btn-title {
@@ -226,7 +217,7 @@
 
         .btn-desc {
             font-size: 12.5px;
-            color: rgba(255, 255, 255, 0.94);
+            color: #fff7f8;
         }
 
         .trust-row {
@@ -236,16 +227,16 @@
             flex-wrap: wrap;
             margin-top: 24px;
             padding-top: 18px;
-            border-top: 1px solid;
-            border-image: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent) 1;
+            border-top: 1px solid rgba(109, 74, 255, 0.16);
             font-size: 12px;
-            color: #c2c2dc;
+            color: #4f5773;
+            font-weight: 500;
         }
 
         .footer {
             margin-top: 14px;
             font-size: 11px;
-            color: #8484a3;
+            color: #6b728c;
             line-height: 1.5;
         }
     </style>
