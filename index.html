@@ -4,97 +4,147 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LuckyBoy Media — Free Live Cams (18+)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
     <style>
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
         }
 
         body {
-            background-color: #09090d;
-            color: #f4f4f8;
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: #f6f6fc;
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            padding: 24px 16px;
+            padding: 28px 16px;
             overflow-x: hidden;
             position: relative;
+            background:
+                linear-gradient(135deg, #130b1c 0%, #0b0d18 48%, #1d0c16 100%);
+        }
+
+        /* Trame de fond visible avec fondu linéaire */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+            background-size: 44px 44px;
+            -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.55) 60%, rgba(0,0,0,0.2) 100%);
+            mask-image: linear-gradient(180deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.55) 60%, rgba(0,0,0,0.2) 100%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Bandes et halos linéaires animés bien visibles */
+        .bg-layer {
+            position: fixed;
+            inset: -20%;
+            z-index: 0;
+            pointer-events: none;
+            background:
+                linear-gradient(120deg, rgba(255, 59, 92, 0.34), rgba(255, 138, 76, 0.14) 45%, transparent 72%),
+                linear-gradient(305deg, rgba(124, 77, 255, 0.36), rgba(255, 64, 129, 0.12) 50%, transparent 78%);
+            animation: sweepBg 12s ease-in-out infinite alternate;
         }
 
         .bg-glow {
             position: fixed;
-            width: 340px;
-            height: 340px;
             border-radius: 50%;
-            filter: blur(110px);
-            opacity: 0.28;
+            filter: blur(92px);
             z-index: 0;
-            animation: floatGlow 9s ease-in-out infinite alternate;
             pointer-events: none;
+            animation: floatGlow 9s ease-in-out infinite alternate;
         }
         .glow-1 {
-            background: #ff3b5c;
-            top: -80px;
-            left: -80px;
+            width: 420px;
+            height: 420px;
+            background: linear-gradient(135deg, #ff3b5c, #ff8f54);
+            opacity: 0.44;
+            top: -110px;
+            left: -110px;
         }
         .glow-2 {
-            background: #ff8c42;
-            bottom: -90px;
-            right: -70px;
+            width: 440px;
+            height: 440px;
+            background: linear-gradient(135deg, #7c4dff, #ff4d8d);
+            opacity: 0.42;
+            bottom: -120px;
+            right: -100px;
             animation-delay: -4.5s;
+        }
+
+        @keyframes sweepBg {
+            0% { transform: translate(-2%, -2%) scale(1); }
+            100% { transform: translate(3%, 2%) scale(1.06); }
         }
 
         @keyframes floatGlow {
             0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(40px, 30px) scale(1.15); }
+            100% { transform: translate(36px, 28px) scale(1.14); }
         }
 
         @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(18px); }
+            from { opacity: 0; transform: translateY(20px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
         @keyframes pulseDot {
-            0% { box-shadow: 0 0 0 0 rgba(255, 59, 92, 0.7); }
-            70% { box-shadow: 0 0 0 8px rgba(255, 59, 92, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(255, 59, 92, 0); }
+            0% { box-shadow: 0 0 0 0 rgba(255, 92, 119, 0.8); }
+            70% { box-shadow: 0 0 0 9px rgba(255, 92, 119, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 92, 119, 0); }
         }
 
         @keyframes shimmer {
-            0% { transform: translateX(-120%); }
-            100% { transform: translateX(220%); }
+            0% { transform: translateX(-130%); }
+            100% { transform: translateX(240%); }
+        }
+
+        /* Cadre élégant avec bordure en dégradé linéaire */
+        .card-frame {
+            position: relative;
+            z-index: 1;
+            max-width: 440px;
+            width: 100%;
+            padding: 1.5px;
+            border-radius: 25px;
+            background: linear-gradient(
+                145deg,
+                rgba(255, 115, 140, 0.65),
+                rgba(255, 255, 255, 0.12) 45%,
+                rgba(155, 115, 255, 0.65)
+            );
+            box-shadow: 0 26px 68px rgba(0, 0, 0, 0.65);
+            animation: fadeUp 0.65s ease-out both;
         }
 
         .card {
-            position: relative;
-            z-index: 1;
-            background: rgba(20, 20, 30, 0.8);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.09);
-            border-radius: 22px;
-            max-width: 430px;
-            width: 100%;
-            padding: 38px 26px 28px;
+            background: linear-gradient(165deg, rgba(28, 24, 42, 0.86) 0%, rgba(15, 16, 28, 0.92) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 23.5px;
+            padding: 38px 28px 28px;
             text-align: center;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-            animation: fadeUp 0.65s ease-out both;
         }
 
         .live-badge {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: rgba(255, 59, 92, 0.14);
-            color: #ff5c77;
-            border: 1px solid rgba(255, 92, 119, 0.35);
+            background: linear-gradient(90deg, rgba(255, 59, 92, 0.24), rgba(255, 123, 84, 0.22));
+            color: #ff8aa0;
+            border: 1px solid rgba(255, 122, 145, 0.42);
             font-size: 11px;
             font-weight: 700;
-            letter-spacing: 0.9px;
-            padding: 6px 12px;
+            letter-spacing: 0.95px;
+            padding: 6px 13px;
             border-radius: 99px;
             margin-bottom: 18px;
             text-transform: uppercase;
@@ -103,25 +153,26 @@
         .live-dot {
             width: 8px;
             height: 8px;
-            background-color: #ff3b5c;
+            background: linear-gradient(135deg, #ff3b5c, #ffb169);
             border-radius: 50%;
             animation: pulseDot 1.8s infinite;
         }
 
         h1 {
-            font-size: 27px;
+            font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+            font-size: 30px;
             font-weight: 800;
-            letter-spacing: -0.4px;
-            margin-bottom: 10px;
-            background: linear-gradient(90deg, #ffffff, #ffd9df);
+            letter-spacing: -0.6px;
+            margin-bottom: 12px;
+            background: linear-gradient(110deg, #ffffff 10%, #ffd2dc 55%, #ffc08a 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
         p.subtitle {
-            color: #a6a6c0;
-            font-size: 14px;
-            line-height: 1.55;
+            color: #b7b7d1;
+            font-size: 14.5px;
+            line-height: 1.6;
             margin-bottom: 26px;
         }
 
@@ -133,13 +184,13 @@
             align-items: center;
             justify-content: center;
             width: 100%;
-            padding: 18px 20px;
-            border-radius: 14px;
+            padding: 18px 22px;
+            border-radius: 15px;
             text-decoration: none;
-            background: linear-gradient(135deg, #ff3b5c 0%, #ff7b54 100%);
+            background: linear-gradient(115deg, #ff2e55 0%, #ff6b4a 52%, #ff9d47 100%);
             color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            box-shadow: 0 10px 26px rgba(255, 59, 92, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            box-shadow: 0 12px 30px rgba(255, 59, 92, 0.38);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
@@ -148,12 +199,12 @@
             position: absolute;
             top: 0;
             left: 0;
-            width: 45%;
+            width: 48%;
             height: 100%;
             background: linear-gradient(
                 105deg,
                 transparent 0%,
-                rgba(255, 255, 255, 0.28) 50%,
+                rgba(255, 255, 255, 0.32) 50%,
                 transparent 100%
             );
             animation: shimmer 3.6s ease-in-out infinite;
@@ -162,18 +213,20 @@
 
         .btn-primary:hover {
             transform: translateY(-3px);
-            box-shadow: 0 14px 32px rgba(255, 59, 92, 0.48);
+            box-shadow: 0 16px 38px rgba(255, 69, 94, 0.52);
         }
 
         .btn-title {
-            font-size: 16px;
-            font-weight: 700;
+            font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+            font-size: 16.5px;
+            font-weight: 800;
+            letter-spacing: -0.2px;
             margin-bottom: 4px;
         }
 
         .btn-desc {
             font-size: 12.5px;
-            opacity: 0.9;
+            color: rgba(255, 255, 255, 0.94);
         }
 
         .trust-row {
@@ -181,53 +234,57 @@
             justify-content: center;
             gap: 14px;
             flex-wrap: wrap;
-            margin-top: 22px;
-            padding-top: 16px;
-            border-top: 1px solid rgba(255, 255, 255, 0.07);
-            font-size: 11.5px;
-            color: #9696b3;
+            margin-top: 24px;
+            padding-top: 18px;
+            border-top: 1px solid;
+            border-image: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent) 1;
+            font-size: 12px;
+            color: #c2c2dc;
         }
 
         .footer {
             margin-top: 14px;
             font-size: 11px;
-            color: #6b6b84;
-            line-height: 1.45;
+            color: #8484a3;
+            line-height: 1.5;
         }
     </style>
 </head>
 <body>
 
+    <div class="bg-layer"></div>
     <div class="bg-glow glow-1"></div>
     <div class="bg-glow glow-2"></div>
 
-    <main class="card">
-        <div class="live-badge">
-            <span class="live-dot"></span>
-            18+ Only • Live Now
-        </div>
+    <div class="card-frame">
+        <main class="card">
+            <div class="live-badge">
+                <span class="live-dot"></span>
+                18+ Only • Live Now
+            </div>
 
-        <h1>Top Live Rooms</h1>
-        <p class="subtitle">
-            Enter active rooms without a blocking pop-up — browse free, explore live shows, and sign up in seconds.
-        </p>
+            <h1>Top Live Rooms</h1>
+            <p class="subtitle">
+                Enter active rooms without a blocking pop-up — browse free, explore live shows, and sign up in seconds.
+            </p>
 
-        <a href="https://chaturbate.com/in/?tour=tdBw&campaign=KcGS9&track=default" class="btn-primary" rel="nofollow sponsored">
-            <span class="btn-title">🔥 Watch Live Rooms Now</span>
-            <span class="btn-desc">No pop-up wall • Free account on Mobile & PC</span>
-        </a>
+            <a href="https://chaturbate.com/in/?tour=tdBw&campaign=KcGS9&track=default" class="btn-primary" rel="nofollow sponsored">
+                <span class="btn-title">🔥 Watch Live Rooms Now</span>
+                <span class="btn-desc">No pop-up wall • Free account on Mobile & PC</span>
+            </a>
 
-        <div class="trust-row">
-            <span>✓ Free to browse</span>
-            <span>✓ Mobile & PC</span>
-            <span>✓ Discreet access</span>
-        </div>
+            <div class="trust-row">
+                <span>✓ Free to browse</span>
+                <span>✓ Mobile & PC</span>
+                <span>✓ Discreet access</span>
+            </div>
 
-        <div class="footer">
-            By continuing, you confirm that you are at least 18 years old.<br>
-            Disclosure: This page contains an affiliate link.
-        </div>
-    </main>
+            <div class="footer">
+                By continuing, you confirm that you are at least 18 years old.<br>
+                Disclosure: This page contains an affiliate link.
+            </div>
+        </main>
+    </div>
 
 </body>
 </html>
